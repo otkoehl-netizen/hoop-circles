@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hoop Circles</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏀</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- Player name gate: shown once per device before anything else works -->
+<div id="nameOverlay" class="overlay hidden">
+  <div class="panel">
+    <h2 class="panel-title">WHO'S GOT NEXT?</h2>
+    <p class="name-overlay-sub">Pick a name — this is how other players on the blacktop will see you.</p>
+    <form id="nameForm">
+      <label class="field">
+        <span>Your Name</span>
+        <input type="text" id="playerNameInput" maxlength="24" required autocomplete="off" placeholder="e.g. Jae" />
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">LET'S HOOP</button>
+    </form>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-ball">🏀</span>
+    <div class="brand-text">
+      <h1>HOOP CIRCLES</h1>
+      <span class="brand-sub">BLACKTOP MODE</span>
+    </div>
+  </div>
+
+  <div class="city-select">
+    <span class="pin">📍</span>
+    <div class="city-text">
+      <strong id="cityName">Chicago — North Side</strong>
+      <span class="city-hint">real courts · live shared runs</span>
+    </div>
+  </div>
+
+  <button id="notifBellBtn" class="bell-btn" title="Run alerts" aria-label="Toggle run alerts">🔕</button>
+  <button id="newRunBtn" class="btn btn-primary">+ NEW RUN</button>
+</header>
+
+<div id="notifBanner" class="notif-banner hidden">
+  <span class="notif-banner-icon">🔔</span>
+  <div class="notif-banner-text">
+    <strong>GET TEXTED WHEN RUNS GO LIVE</strong>
+    <span>We'll ping you the second a run opens at a nearby court — "GET TO WRIGHTWOOD, RUNS ARE GOING."</span>
+  </div>
+  <div class="notif-banner-actions">
+    <button id="notifEnableBtn" class="btn btn-primary">ENABLE ALERTS</button>
+    <button id="notifDismissBtn" class="btn btn-secondary">NOT NOW</button>
+  </div>
+</div>
+
+<main class="content-wrap">
+  <div class="legend">
+    <div class="legend-item"><span class="dot dot-open"></span> Open spots</div>
+    <div class="legend-item"><span class="dot dot-filling"></span> Filling up</div>
+    <div class="legend-item"><span class="dot dot-full"></span> Full run</div>
+    <div class="legend-item"><span class="dot dot-empty"></span> No run yet</div>
+  </div>
+
+  <div id="parkGrid" class="park-grid"></div>
+</main>
+
+<!-- Court / Run detail panel -->
+<div id="panelOverlay" class="overlay hidden">
+  <div id="courtPanel" class="panel">
+    <button class="panel-close" data-close="panelOverlay">✕</button>
+    <div id="panelContent"></div>
+  </div>
+</div>
+
+<!-- Create run modal -->
+<div id="formOverlay" class="overlay hidden">
+  <div class="panel form-panel">
+    <button class="panel-close" data-close="formOverlay">✕</button>
+    <h2 class="panel-title">SCHEDULE A RUN</h2>
+    <form id="createRunForm">
+      <label class="field">
+        <span>Court</span>
+        <select id="courtSelect" required></select>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Date</span>
+          <input type="date" id="runDate" required />
+        </label>
+        <label class="field">
+          <span>Time</span>
+          <input type="time" id="runTime" required />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Max Players</span>
+        <input type="number" id="maxPlayers" min="2" max="15" value="10" required />
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-block">RUN IT</button>
+    </form>
+  </div>
+</div>
+
+<script src="app.js?v=12"></script>
+</body>
+</html>
